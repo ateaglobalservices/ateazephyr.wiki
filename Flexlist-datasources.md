@@ -1,4 +1,5 @@
-description of how to work with flexlist datasources
+Flexlists can be defined in modules or in the database.
+Possible to override parts of the module flexlists by placing a document in the database with the same id.
 
 ## Document description
 
