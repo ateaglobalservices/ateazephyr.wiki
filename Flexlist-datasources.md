@@ -15,18 +15,18 @@ description of how to work with flexlist datasources
     "sv": "",
     "no": ""
   },
-  "DatasourceType": "Forms",
+  "DatasourceType": "",
   "DatasourceUri": "",
   "DatasourceAuthQuery": "",
-  "DisplayModes": "",
-  "Tabs": "",
-  "Buttons": "",
-  "Filters": "",
-  "Items": "",
-  "HideSearchBox": "",
-  "NoItems": "",
-  "ItemOverrides": "",
-  "HiddenItems": ""
+  "DisplayModes": [],
+  "Tabs": [],
+  "Buttons": [],
+  "Filters": [],
+  "Items": [],
+  "HideSearchBox": false,
+  "NoItems": null,
+  "ItemOverrides": {},
+  "HiddenItems": []
 }
 ```
 
