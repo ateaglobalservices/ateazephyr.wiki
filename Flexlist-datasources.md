@@ -1,5 +1,5 @@
-Flexlists can be defined in modules or in the database.
-Possible to override parts of the module flexlists by placing a document in the database with the same id.
+Flexlists can be defined in modules or in the database.  
+Possible to override parts of the flexlists from the modules by placing a document in the database with the same id.
 
 ## Document description
 
