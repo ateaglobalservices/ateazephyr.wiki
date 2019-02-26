@@ -35,18 +35,22 @@ Both the results from the modules and the database are cached to maintain good p
 ## Flexlist datasource types
 Flexlists support different datasource types.
 
-### External
+#### External
 Loads the flexlist items from an external source via an http request.
 url...  
 payload...  
 response...  
 
-### Forms
+#### Forms
 ...
 
-### Hook
+#### Hook
 ...
 
 
 ## Item overrides
+...
+
+
+## Hidden items
 ...
