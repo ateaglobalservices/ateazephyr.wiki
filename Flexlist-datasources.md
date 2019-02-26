@@ -1,26 +1,40 @@
 description of how to work with flexlist datasources
 
-# Document description
+## Document description
 
 ```
 {
-  "id": "selfservice-dashboard-flexlist",
-  "Name": "Self Service",
+  "id": "",
+  "Name": "",
   "NameTranslations": {
-    "sv": "Självbetjäning",
-    "no": "Selvbetjening"
+    "sv": "",
+    "no": ""
   },
   "Description": "",
   "DescriptionTranslations": {
-    "sv": "En väldigt bra beskrivning av självbetjäning",
+    "sv": "",
     "no": ""
   },
   "DatasourceType": "Forms",
-  "DatasourceAuthQuery": "Form.Source != null && Form.Source.Module == \"selfservice\""
+  "DatasourceUri": "",
+  "DatasourceAuthQuery": "",
+  "DisplayModes": "",
+  "Tabs": "",
+  "Buttons": "",
+  "Filters": "",
+  "Items": "",
+  "HideSearchBox": "",
+  "NoItems": "",
+  "ItemOverrides": "",
+  "HiddenItems": ""
 }
 ```
 
-# Document overrides/merging
+## Document types
+
+...
+
+## Document overrides/merging
 
 ...
 
