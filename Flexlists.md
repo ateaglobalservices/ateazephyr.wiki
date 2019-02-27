@@ -2,6 +2,20 @@ Flexlists can be defined in both modules or in the database.
 Possible to override parts of the flexlists from the modules by placing a document in the database with the same id, this is done by merging the module flexlist and the database flexlist.  
 Both the results from the modules and the database are cached to maintain good performance.
 
+**Contents**
+* [Data model](#data-model)
+* [Translations](#translations)
+* [Display modes](#display-modes)
+* [Tabs](#tabs)
+* [Buttons](#buttons)
+* [Filters](#filters)
+* [Items](#items)
+* [Datasource types](#datasource-types)
+* [Item overrides](#item-overrides)
+* [Hidden items](#hidden-items)
+* [No items](#no-items)
+* [Examples](#examples)
+
 ## Data model
 ```
 {
@@ -312,11 +326,6 @@ To display a custom message when no items are found add the following to `NoItem
 }
 ```
 
-
-## Using a flexlist in a form
-To use a flexlist in a form specify `/api2/flexlists/flexlist-id` as the `DefaultValue` in the flexlist `FormElement`.
-
-
 ## Examples
 
 #### Hide flexlist items from a module
@@ -346,3 +355,6 @@ Add the following document to the database
   "DocumentVersion": "1.0"
 }
 ```
+
+#### Using a flexlist in a form
+To use a flexlist in a form specify `/api2/flexlists/flexlist-id` as the `DefaultValue` in the flexlist `FormElement`.
