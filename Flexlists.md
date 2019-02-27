@@ -37,7 +37,7 @@ Both name and description supports translations, these are specified using a sim
 Example: If the `NameTranslations` contain the locale of the user then the specified translation will be used instead of the `Name`.
 
 #### Adding custom items
-It's possible to add your own items in combination with a dynamic datasource by adding them to the `Items` property.
+It's possible to add your own items in combination with datasource items by adding them to the `Items` property.
 ```
 {
   ...
@@ -59,8 +59,8 @@ It's possible to add your own items in combination with a dynamic datasource by 
 }
 ```
 
-## Flexlist datasource types
-Flexlists support different datasource types.
+## Datasource types
+The `DatasourceType` defines how the datasource items will be loaded, each type will load its items differently in combination with the `DatasourceUri` and/or `DatasourceAuthQuery`.
 
 #### External
 Loads the flexlist items from an external source via an http request.
