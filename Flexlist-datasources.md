@@ -30,7 +30,7 @@ Both the results from the modules and the database are cached to maintain good p
 }
 ```
 
-Possible to mix datasource items with custom items defined directly in the flexlist.
+#### Mixing datasource items and custom items
 ```
 {
   ...
@@ -41,6 +41,11 @@ Possible to mix datasource items with custom items defined directly in the flexl
   ...
 }
 ```
+
+#### Translations
+Both name and description supports translations, these are specified using a simple locale as the key.  
+
+**Example**: If the `NameTranslations` contain the locale of the user then the specified translation will be used instead of the `Name`.
 
 ## Flexlist datasource types
 Flexlists support different datasource types.
