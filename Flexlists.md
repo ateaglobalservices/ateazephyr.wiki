@@ -31,8 +31,13 @@ Both the results from the modules and the database are cached to maintain good p
 }
 ```
 
+#### Translations
+Both name and description supports translations, these are specified using a simple locale as the key.  
+
+Example: If the `NameTranslations` contain the locale of the user then the specified translation will be used instead of the `Name`.
+
 #### Adding custom items
-It's possible to add your own items to a dynamic datasource by adding them to the `Items` property.
+It's possible to add your own items in combination with a dynamic datasource by adding them to the `Items` property.
 ```
 {
   ...
@@ -53,11 +58,6 @@ It's possible to add your own items to a dynamic datasource by adding them to th
   ...
 }
 ```
-
-#### Translations
-Both name and description supports translations, these are specified using a simple locale as the key.  
-
-**Example**: If the `NameTranslations` contain the locale of the user then the specified translation will be used instead of the `Name`.
 
 ## Flexlist datasource types
 Flexlists support different datasource types.
