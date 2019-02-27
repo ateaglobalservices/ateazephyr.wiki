@@ -2,7 +2,6 @@ Flexlists can be defined in both modules or in the database.
 Possible to override parts of the flexlists from the modules by placing a document in the database with the same id, this is done by merging the module flexlist and the database flexlist.  
 Both the results from the modules and the database are cached to maintain good performance.
 
-**Contents**
 * [Data model](#data-model)
 * [Translations](#translations)
 * [Display modes](#display-modes)
@@ -11,6 +10,9 @@ Both the results from the modules and the database are cached to maintain good p
 * [Filters](#filters)
 * [Items](#items)
 * [Datasource types](#datasource-types)
+  * [External](#external)
+  * [Forms](#forms)
+  * [Hook](#hook)
 * [Item overrides](#item-overrides)
 * [Hidden items](#hidden-items)
 * [No items](#no-items)
