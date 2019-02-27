@@ -250,7 +250,6 @@ The inputs values sent to the hook are the following
 }
 ```
 
-
 Result from the hook should be an array of `Item`, same as when adding custom items.
 ```
 [
@@ -271,7 +270,7 @@ Result from the hook should be an array of `Item`, same as when adding custom it
 
 
 ## Item overrides
-To change datasource items you can add the item id to the `ItemOverrides` with the desired new values, only add the values that you want to change, see examples of how to add images.
+To change datasource items you can add the item id to the `ItemOverrides` with the desired new values, only add the values that you want to change, see examples of [how to add images](#add-images-to-flexlist-items-from-a-module).
 ```
 {
   ...
