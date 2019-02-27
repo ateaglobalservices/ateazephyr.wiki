@@ -2,6 +2,7 @@ Flexlists can be defined in modules or in the database.
 Possible to override parts of the flexlists from the modules by placing a document in the database with the same id, this is done by merging the module flexlist and the database flexlist.  
 Both the results from the modules and the database are cached to maintain good performance.
 
+#### Data model
 ```
 {
   "id": "",
@@ -30,14 +31,25 @@ Both the results from the modules and the database are cached to maintain good p
 }
 ```
 
-#### Mixing datasource items and custom items
+#### Adding custom items
+It's possible to add your own items to a dynamic datasource by adding them to the `Items` property.
 ```
 {
   ...
-  "DatasourceType": "External",
-  "DatasourceUri": "https://path/to/external/service",
-  ...
-  "Items": [],
+  "Items": [
+    {
+      "Id": "",
+      "Icon": "",
+      "Image": "",
+      "Color": {},
+      "Navigate": "",
+      "Text": {},
+      "TextIcon": "",
+      "Description": {},
+      "Menu": [],
+      "Price": {}
+    }
+  ],
   ...
 }
 ```
