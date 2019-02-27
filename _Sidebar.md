@@ -1,4 +1,2 @@
 # Zephyr
-
-**Flexlists**
-* [Datasources](https://github.com/ateaglobalservices/ateazephyr/wiki/Flexlists)
+* [Flexlists](https://github.com/ateaglobalservices/ateazephyr/wiki/Flexlists)
