@@ -53,13 +53,13 @@ Skip
 ## Output
 ```
 The output from the datasource needs to be a JSON serialized object with the following propertie:
-- **items**
+- items
 
 Items 
 List of items with the following properties:
-•	id: A unique identifier. (Mandatory)
+•	id: A unique identifier. (Value is mandatory)
 •	icon: An refrence to a https://fontawesome.com/icons Icon ex. 'fa fal-bat'. (Optional)
-•	name: The items name. (Mandatory)
+•	name: The items name. (Value is mandatory)
 ```
 ## Result handling
 ```
