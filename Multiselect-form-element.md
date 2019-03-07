@@ -24,7 +24,7 @@ Required
 Hidden
 * As standard
 Hide in summary
-* ****As standard
+* As standard
 ```
 
 ## Datasource
