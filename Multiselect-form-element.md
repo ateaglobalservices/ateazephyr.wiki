@@ -57,8 +57,8 @@ The output from the datasource needs to be a JSON serialized object with the fol
 
 Items 
 List of items with the following properties:
-•	id: A unique identifier. **(Mandatory)**
-•	icon: An refrence to a https://fontawesome.com/icons Icon ex. 'fa fal-bat'. **(Optional)**
+•	id: A unique identifier. (Mandatory)
+•	icon: An refrence to a https://fontawesome.com/icons Icon ex. 'fa fal-bat'. (Optional)
 •	name: The items name. (Mandatory)
 ```
 ## Result handling
