@@ -5,7 +5,7 @@ Below you will find a short description of how to work with the new element, Mul
 * [Input](#Input)
 * [Output](#Output)
 * [Result handling](#Result-handling)
-* [Powershell input example](#Powershell-input-example)
+* [Powershell hook input example](#Powershell-hook-input-example)
 * [Json hook output example](#Json-hook-output-example)
 ## Form editor
 ```
@@ -67,7 +67,7 @@ List of items with the following properties:
 ```
 The result from a Multiselect element is a JSON serialized data object with the selected items. The result has the same properties as the ones in the Items property described in the Datasource section.
 ```
-## Powershell input example
+## Powershell hook input example
 ```
 param($Inputs)
 $skip = 0
