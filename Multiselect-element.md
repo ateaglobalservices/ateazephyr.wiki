@@ -66,7 +66,7 @@ List of items with the following properties:
 The result from a Multiselect element is a JSON serialized data object with the selected items. The result has the same properties as the ones in the Items property described in the Datasource section.
 ```
 
-## Json hook input example
+## Json hook output example
 ```
             {
                 "items": [
