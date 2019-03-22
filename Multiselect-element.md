@@ -65,6 +65,35 @@ List of items with the following properties:
 ```
 The result from a Multiselect element is a JSON serialized data object with the selected items. The result has the same properties as the ones in the Items property described in the Datasource section.
 ```
+## Powershell input example
+```
+param($Inputs)
+$skip = 0
+if($Inputs.Skip){
+$skip = $Inputs.Skip
+}
+
+$take = 10
+if($Inputs.Take){
+$take = $Inputs.Take
+}
+
+$searchText = ""
+if($Inputs.SearchText) {
+$searchText = $Inputs.SearchText
+}
+
+$users = LoadUsers();
+
+$users | Where-Object { $_.name -Match $searchText } | Select -skip $skip -first $take | ForEach-Object {
+$items += $_
+}
+
+ #ConvertTo-Json $items
+ ConvertTo-Json  @{"items"=$items}
+
+
+```
 
 ## Json hook output example
 ```
