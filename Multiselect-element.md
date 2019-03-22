@@ -68,9 +68,6 @@ The result from a Multiselect element is a JSON serialized data object with the 
 
 ## Json hook input example
 ```
-[
-    {
-        "Results": [
             {
                 "items": [
                     {
@@ -119,8 +116,4 @@ The result from a Multiselect element is a JSON serialized data object with the 
                     }
                 ]
             }
-        ],
-        "Errors": []
-    }
-]
 ```
