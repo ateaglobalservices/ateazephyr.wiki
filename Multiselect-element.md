@@ -75,46 +75,46 @@ The result from a Multiselect element is a JSON serialized data object with the 
                 "items": [
                     {
                         "id": 1000,
-                        "name": "Användare0"
+                        "name": "User_1000"
                     },
                     {
                         "id": 1001,
-                        "name": "Användare1"
+                        "name": "User_1001"
                     },
                     {
                         "id": 1002,
-                        "name": "Användare2"
+                        "name": "User_1002"
                     },
                     {
                         "id": 1003,
-                        "name": "Användare3"
+                        "name": "User_1003"
                     },
                     {
                         "id": 1004,
-                        "name": "Användare4"
+                        "name": "User_1004"
                     },
                     {
                         "id": 1005,
-                        "name": "Användare5"
+                        "name": "User_1005"
                     },
                     {
                         "icon": "",
-                        "name": "Användare6",
+                        "name": "User_1006",
                         "id": 1006
                     },
                     {
                         "icon": "far fa-hood-cloak",
-                        "name": "Användare7",
+                        "name": "User_1007",
                         "id": 1007
                     },
                     {
                         "icon": "",
-                        "name": "Användare8",
+                        "name": "User_1008",
                         "id": 1008
                     },
                     {
                         "icon": "far fa-hand-holding-magic",
-                        "name": "Användare9",
+                        "name": "User_1009",
                         "id": 1009
                     }
                 ]
