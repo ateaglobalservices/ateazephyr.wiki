@@ -5,6 +5,8 @@ Below you will find a short description of how to work with the new element, Mul
 * [Input](#Input)
 * [Output](#Output)
 * [Result handling](#Result-handling)
+* [Powershell input example](#Powershell-input-example)
+*[Json hook output example](#Json-hook-output-example)
 ## Form editor
 ```
 Add the new element by dragging it from element list and dropping into to the form step in which it should be placed. 
