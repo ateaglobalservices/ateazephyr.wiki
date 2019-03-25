@@ -66,6 +66,9 @@ List of items with the following properties:
 ## Result handling
 ```
 The result from a Multiselect element is a JSON serialized data object with the selected items. The result has the same properties as the ones in the Items property described in the Datasource section.
+Example:
+"[{"id":1000,"icon":"fal fa-alicorn","name":"User_0"},{"id":1001,"icon":"fal fa-alicorn","name":"User_1"},{"id":1002,"icon":"fal fa-alicorn","name":"User_2"},{"id":1003,"icon":"fal fa-alicorn","name":"User_3"},{"id":1004,"icon":"fal fa-alicorn","name":"User_4"},{"id":1005,"name":"User_5"},{"id":1006,"icon":"fal fa-alicorn","name":"User_6"},{"id":1007,"icon":"fal fa-alicorn","name":"User_7"},{"id":1008,"icon":"fal fa-alicorn","name":"User_8"},{"id":1009,"icon":"fal fa-alicorn","name":"User_9"},{"id":1010,"icon":"fal fa-alicorn","name":"User_10"},{"id":1011,"icon":"fal fa-alicorn","name":"User_11"}]" 
+
 ```
 ## Powershell hook input example
 ```
