@@ -1,3 +1,4 @@
+Flexlists are named data sources in the portal.  
 Flexlists can be defined in both modules or in the database.  
 Possible to override parts of the flexlists from the modules by placing a document in the database with the same id, this is done by merging the module flexlist and the database flexlist.  
 Both the results from the modules and the database are cached to maintain good performance.
@@ -5,7 +6,6 @@ Both the results from the modules and the database are cached to maintain good p
 * [Data model](#data-model)
 * [Translations](#translations)
 * [Display modes](#display-modes)
-* [Tabs](#tabs)
 * [Buttons](#buttons)
 * [Filters](#filters)
 * [Items](#items)
@@ -18,45 +18,50 @@ Both the results from the modules and the database are cached to maintain good p
 * [No items](#no-items)
 * [Examples](#examples)
 
-## Data model
+## Data models
+
+### Flexlist
 ```
 {
   "id": "",
   "Name": "",
-  "NameTranslations": {
-    "sv": "",
-    "no": ""
-  },
+  "NameTranslations": {},
   "Description": "",
-  "DescriptionTranslations": {
-    "sv": "",
-    "no": ""
-  },
+  "DescriptionTranslations": {},
+  "DisplayModes": [],
+  "Sources": []
+}
+```
+
+### Flexlist source
+```
+{
+  "Id": "",
+  "Name": "",
+  "NameTranslations": {},
   "DatasourceType": "",
   "DatasourceUri": "",
   "DatasourceAuthQuery": "",
-  "DisplayModes": [],
-  "Tabs": [],
   "Buttons": [],
   "Filters": [],
   "Items": [],
   "HideSearchBox": false,
-  "NoItems": null,
-  "ItemOverrides": {},
+  "NoItems": {},
   "HiddenItems": []
 }
 ```
 
 ## Translations
-Both name and description supports translations, these are specified using a simple locale as the key.  
-
-Example: If the `NameTranslations` contain the locale of the user then the specified translation will be displayed instead of the `Name`.
+Translations are specified as an object using the locale as the key.
+```
+{
+  "en": "English value",
+  "sv": "Svenskt värde"
+}
+```
 
 ## Display modes
-Display modes specifies how the items are presented.  
-By setting `DisplayModes` to `null` the default display modes are used.  
-
-#### Default display modes
+Display modes defines how the items are presented.  
 ```
 [
   "row2",
@@ -65,23 +70,8 @@ By setting `DisplayModes` to `null` the default display modes are used.
   "list",
 ]
 ```
-
-## Tabs
-```
-{
-  ...
-  "Tabs": [
-    {
-      "Id": "",
-      "Text": {
-        "sv": "",
-        "en": ""
-      }
-    }
-  ],
-  ...
-}
-```
+By setting `DisplayModes` to `null` the default display modes are used.  
+Default values are `row4` and `list`. 
 
 ## Buttons
 ```
@@ -89,17 +79,18 @@ By setting `DisplayModes` to `null` the default display modes are used.
   ...
   "Buttons": [
     {
+      "Id": "",
       "Icon": "",
       "Navigate": "",
-      "Text": {
-        "sv": "",
-        "en": ""
-      }
+      "Text": {}
     }
   ],
   ...
 }
 ```
+`Icon` is specified as an foundation icons or font awesome value, ex: `fi-plus` or `fas fa-dog`.  
+`Navigate` is specified as an absolut or relative url.  
+`Text` is specified as [translations](#translations).  
 
 ## Filters
 ```
@@ -108,17 +99,17 @@ By setting `DisplayModes` to `null` the default display modes are used.
   "Filters": [
     {
       "Id": "",
-      "Type": "switch",
-      "Value": true,
-      "Text": {
-        "sv": "",
-        "en": ""
-      }
+      "Type": "",
+      "Value": null,
+      "Text": {}
     }
   ],
   ...
 }
 ```
+`Type` is specified as either `switch`, `header` or `line`.  
+`Value` is specified as any type of object, switches use booleans `true` or `false`.  
+`Text` is specified as [translations](#translations).  
 
 ## Items
 It's possible to add your own items in combination with datasource items by adding them to the `Items` property.
@@ -134,35 +125,27 @@ It's possible to add your own items in combination with datasource items by addi
         "light": "#ffffff",
         "dark": "#ffffff"
       },
-      "Navigate": "/secure/forms/request/form-id",
-      "Text": {
-        "sv": "",
-        "en": ""
-      },
+      "Navigate": "",
+      "Text": {},
       "TextIcon": "",
-      "Description": {
-        "sv": "",
-        "en": ""
-      },
+      "Description": {},
       "Menu": [
         {
+          "Id": "",
           "Icon": "",
           "Navigate": "",
-          "Text": {
-            "sv": "",
-            "en": ""
-          }
+          "Text": {}
         }
       ],
-      "Price": {
-        "sv": "",
-        "en": ""
-      }
+      "Price": {}
     }
   ],
   ...
 }
 ```
+`Text`, `Description` and `Price` are specified as [translations](#translations).  
+`Icon` and `TextIcon` are specified as an foundation icons or font awesome value, ex: `fi-plus` or `fas fa-dog`.  
+`Navigate` is specified as an absolut or relative url.  
 
 ## Datasource types
 The `DatasourceType` defines how the datasource items will be loaded, each type will load its items differently in combination with the `DatasourceUri` and/or `DatasourceAuthQuery`.
@@ -270,12 +253,13 @@ Result from the hook should be an array of `Item`, same as when adding custom it
 
 
 ## Item overrides
-To change datasource items you can add the item id to the `ItemOverrides` with the desired new values, only add the values that you want to change, see examples of [how to add images](#add-images-to-flexlist-items-from-a-module).
+To change datasource items you can add the item id to the `Items` with the desired new values, only add the values that you want to change, see examples of [how to add images](#add-images-to-flexlist-items-from-a-module).
 ```
 {
   ...
-  "ItemOverrides": {
-    "item-id": {
+  "Items": [
+    {
+      "Id": "",
       "Icon": "",
       "Image": "",
       "Color": {},
@@ -286,7 +270,7 @@ To change datasource items you can add the item id to the `ItemOverrides` with t
       "Menu": [],
       "Price": {}
     }
-  },
+  ],
   ...
 }
 ```
@@ -315,6 +299,7 @@ To display a custom message when no items are found add the following to `NoItem
       "en": ""
     },
     "Button": {
+      "Id": "",
       "Icon": "",
       "Navigate": "",
       "Text": {
@@ -334,10 +319,15 @@ Add the following document to the database
 ```
 {
   "id": "flexlist-id",
-  "HiddenItems": [
-    "item-id"
+  "Sources": [
+    {
+      "Id": "",
+      "HiddenItems": [
+        "item-id"
+      ],
+    }
   ],
-  "DocumentType": "flexlist",
+  "DocumentType": "Flexlist",
   "DocumentVersion": "1.0"
 }
 ```
@@ -347,12 +337,18 @@ Add the following document to the database
 ```
 {
   "id": "flexlist-id",
-  "ItemOverrides": [
-    "item-id": {
-      "Image": "https://path/to/image"
+  "Sources": [
+    {
+      "Id": "",
+      "items": [
+        {
+          "Id": "",
+          "Image": "https://path/to/image"
+        }
+      ]
     }
   ],
-  "DocumentType": "flexlist",
+  "DocumentType": "Flexlist",
   "DocumentVersion": "1.0"
 }
 ```
