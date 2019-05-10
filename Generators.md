@@ -4,7 +4,7 @@
 * [Visibility](#Visibility)
 * [HTTP](#HTTP)
 * [Hook](#Hook)
-* [Specific Generator output](#specific-generator-output)
+* [Specific Generator output](#specific-generator-output-for-hook-and-http-generators)
 
 
 # Pattern
