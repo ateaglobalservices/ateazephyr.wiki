@@ -140,12 +140,97 @@ The value will be considered as a number, will be multiplied by 1000, and set to
 
 ## Array value (as JSON)
 `["Value1", "Value2", ... ]`
-The **output** element(s) will get it's options (only applicable to a drop-down list type element) set according to array. If the options include the current element value, this one is selected. If not, the element is set to the first option.
+The **output** element (only one is supported) will get its options (only applicable to a drop-down list type element) set according to array. If the options include the current element value, this one is selected. If not, the element is set to the first option.
 
 ## Array of Objects (as JSON)
 `[{"text":"Value1", "value":"val1"}, {"text":"Value2", "value":"val2"}, ... ]`
-The **output** element(s) will get it's options (only applicable to a drop-down list type element) set according to array, with `text` properties as visible values and `value` properties as actual element values. If the options include the current element value, this one is selected. If not, the element is set to the first option.
+The **output** element (only one is supported) will get its options (only applicable to a drop-down list type element) set according to array, with `text` properties as visible values and `value` properties as actual element values. If the options include the current element value, this one is selected. If not, the element is set to the first option.
 
 ## Object (as JSON)
-`{"element1": {"hidden": true, "size": 6, "value":"val1", ... }, {"element2": { ... }, ... }`
-The output elements 
+`{"elementID1": {"hidden": true, "size": 6, "value":"val1", ... }, {"elementID2": { "options": ["x", "y", ... ], ... }, ... }`
+The output element(s) represented in the object by their id will have their value, options or other properties set according to data structure. The elements support the following properties:
+`{
+    label: string;
+    type: string;
+    size: number;
+    required: boolean;
+    regex: string;
+    errorMessage: string;
+    value: any;
+    options: [{"text":"", "value": ""}, ... ];
+    isLoading: boolean;
+    hidden: boolean;
+    errors: ["", ... ];
+    minStartDate: string;
+    maxEndDate: string;
+    useUnixTs: boolean;
+    tooltip: string;
+    maximize: boolean;
+    maskInput: boolean;
+}`
+
+## Form generation
+`{"_formData_": {"name": {"en": "NewEnglishName", ... }, "description": {"en": "NewEnglishDesc", ... }, "elements":[ { ... }, ... ], ... }
+This is a special case of Object generation above, which is able to set properties on the form itself.
+
+### Form data structure
+There are som caveats in this, especially if you change elements who act as inputs to other generators, etc. But in general the properties supported in the form data structure are (note that the element data structure is different than the above case):
+`{
+    id: string;
+    name: {"en":"EnglishName", "sv: "SwedishName", ... };
+    description: {"en":"EnglishDesc", ... };
+    price: {"en":"Englishprice", ... };
+    imageURL: string;
+    requestable: boolean;
+    hideSummary: boolean;
+    icon?: string, eg. "fi-cloud" or "fas fa-tree";
+    settings: {"setting1":"SettingValue", ... };
+    elements: [ {"id": "elementID1", <see below> }, ... ];
+    steps?: [{"en":"EnglishStep1Name", ... }, {"en":"EnglishStep2Name", ... }, ... ];
+    breadcrumbs?: [ {"id": "breadcrumbID1", <see below> } ];
+    confirmationHeader?: {"en":"EnglishConfHeader", ... };
+    confirmationText?: {"en":"EnglishConfText", ... };
+    confirmationButtonLink?: {"en":"EnglishConfBLink", ... };
+    confirmationButtonText?: {"en":"EnglishConfBText", ... }
+    maximize?: boolean;
+}`
+
+### Element data structure
+
+Elements will be merged/overwritten if their IDs correspond to one that already exists. Because of this, there is no way to remove elements through this generator type, but they can be hidden/disabled.
+
+Elements should have the following structure **Note: ** it differs from the one in the above section:
+{
+    id: string;
+    defaultValue: {"en":"EnglishDefValue", ... };
+    errorMessage: {"en":"EnglishErrorMessage", ... };
+    hidden: boolean;
+    required: boolean;
+    hideInOrderEmail: boolean;
+    options: [{"name":"", "value": ""}, ... ];
+    question:  {"en":"EnglishQuestionLabel", ... };
+    regex:  {"en":"EnglishRegex", ... };
+    type: string;
+    width: string;
+    value: any;
+    step?: number;
+    multiple?: boolean;
+    useUnixTs: boolean;
+    minStartDate: string eg. valid date;
+    maxEndDate: string, eg. valid date;
+    tooltip:  {"en":"EnglishTooltip", ... };
+    disabled: boolean;
+    maximize: boolean;
+    elementOptions: [{"name":"OptionName", "value":"OptionValue"}, ... ];
+    maskInput: boolean;
+}`
+
+### Breadcrumb data structure
+The array of breadcrumbs replaces the current one (it's not merged like the elements). The breadcrumbs should look like this:
+` {
+    id: string;
+    defaultText: string;
+    defaultLink: string;
+    texts: {"en":"EnglishText", ... };
+    links: {"en":"EnglishLink", ... };
+}`
