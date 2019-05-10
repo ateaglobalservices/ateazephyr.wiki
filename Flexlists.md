@@ -121,6 +121,7 @@ It's possible to add your own items in combination with datasource items by addi
       "Id": "",
       "Icon": "",
       "Image": "",
+      "ImageDisplayMode": "",
       "Color": {
         "light": "#ffffff",
         "dark": "#ffffff"
@@ -145,7 +146,9 @@ It's possible to add your own items in combination with datasource items by addi
 ```
 `Text`, `Description` and `Price` are specified as [translations](#translations).  
 `Icon` and `TextIcon` are specified as an foundation icons or font awesome value, ex: `fi-plus` or `fas fa-dog`.  
-`Navigate` is specified as an absolut or relative url.  
+`Navigate` is specified as an absolute or relative url. 
+`Image` is an absolute or relative url. 
+`ImageDisplayMode` is "contain" to set background sizing style to "contain", or anything else to keep default, which is "cover".
 
 ## Datasource types
 The `DatasourceType` defines how the datasource items will be loaded, each type will load its items differently in combination with the `DatasourceUri` and/or `DatasourceAuthQuery`.
