@@ -92,14 +92,14 @@ The visibility generator can hide or show elements depending on values on other 
 
 Mark the elements that should be used as triggers for the generator. If an marked elements value is changed then this generator will be triggered as long as the value is valid.
 
-A list of elements from the form is presented as possible triggers.
+A list of elements from the form is presented as possible triggers.  
 **Note: **This is one of the reason to give the form elements a good descriptive ID.
 
 ## Outputs
 
 Mark the elements that should be used as outputs for the generator. When the generator has generated its value these elements will be updated with the generated value.
 
-A list of elements from the form is presented as possible outputs.
+A list of elements from the form is presented as possible outputs.  
 **Note: **This is one of the reason to give the form elements a good descriptive name.
 
 # HTTP
@@ -125,112 +125,112 @@ A Hook generator is used to send or retrieve data with a call to a Zephyr intern
 
 ## Hook example - PowerShell
 
-@{&quot;element1&quot;=@{&quot;hidden&quot;=$True}} | ConvertTo-Json
+`@{"element1"=@{"hidden"=$True}} | ConvertTo-Json`
 
 # Specific Generator output for Hook and HTTP generators
 The output (response) from a Hook or HTTP call in Zephyr can be used to generate in the form. Each line of response will count as a generated result, and be handled to set element values, or other options, as follows.
 
 ## Single value
-`"This is a value"`
+`"This is a value"`  
 The value will be considered as a string and set to all configured **Outputs** for the Generator
 
 ## Single value (numeric)
-`999`
+`999`  
 The value will be considered as a number, will be multiplied by 1000, and set to all configured **Outputs** for the Generator
 
 ## Array value (as JSON)
-`["Value1", "Value2", ... ]`
+`["Value1", "Value2", ... ]`  
 The **output** element (only one is supported) will get its options (only applicable to a drop-down list type element) set according to array. If the options include the current element value, this one is selected. If not, the element is set to the first option.
 
 ## Array of Objects (as JSON)
-`[{"text":"Value1", "value":"val1"}, {"text":"Value2", "value":"val2"}, ... ]`
+`[{"text":"Value1", "value":"val1"}, {"text":"Value2", "value":"val2"}, ... ]`  
 The **output** element (only one is supported) will get its options (only applicable to a drop-down list type element) set according to array, with `text` properties as visible values and `value` properties as actual element values. If the options include the current element value, this one is selected. If not, the element is set to the first option.
 
 ## Object (as JSON)
-`{"elementID1": {"hidden": true, "size": 6, "value":"val1", ... }, {"elementID2": { "options": ["x", "y", ... ], ... }, ... }`
-The output element(s) represented in the object by their id will have their value, options or other properties set according to data structure. The elements support the following properties:
+`{"elementID1": {"hidden": true, "size": 6, "value":"val1", ... }, {"elementID2": { "options": ["x", "y", ... ], ... }, ... }`  
+The output element(s) represented in the object by their id will have their value, options or other properties set according to data structure. The elements support the following properties:  
 `{
-    label: string;
-    type: string;
-    size: number;
-    required: boolean;
-    regex: string;
-    errorMessage: string;
-    value: any;
-    options: [{"text":"", "value": ""}, ... ];
-    isLoading: boolean;
-    hidden: boolean;
-    errors: ["", ... ];
-    minStartDate: string;
-    maxEndDate: string;
-    useUnixTs: boolean;
-    tooltip: string;
-    maximize: boolean;
-    maskInput: boolean;
-}`
+    label: string;  
+    type: string;  
+    size: number;  
+    required: boolean;  
+    regex: string;  
+    errorMessage: string;  
+    value: any;  
+    options: [{"text":"", "value": ""}, ... ];  
+    isLoading: boolean;  
+    hidden: boolean;  
+    errors: ["", ... ];  
+    minStartDate: string;  
+    maxEndDate: string;  
+    useUnixTs: boolean;  
+    tooltip: string;  
+    maximize: boolean;  
+    maskInput: boolean;  
+}`  
 
 ## Form generation
-`{"_formData_": {"name": {"en": "NewEnglishName", ... }, "description": {"en": "NewEnglishDesc", ... }, "elements":[ { ... }, ... ], ... }
+`{"_formData_": {"name": {"en": "NewEnglishName", ... }, "description": {"en": "NewEnglishDesc", ... }, "elements":[ { ... }, ... ], ... }  
 This is a special case of Object generation above, which is able to set properties on the form itself.
 
 ### Form data structure
-There are som caveats in this, especially if you change elements who act as inputs to other generators, etc. But in general the properties supported in the form data structure are (note that the element data structure is different than the above case):
-`{
-    id: string;
-    name: {"en":"EnglishName", "sv: "SwedishName", ... };
-    description: {"en":"EnglishDesc", ... };
-    price: {"en":"Englishprice", ... };
-    imageURL: string;
-    requestable: boolean;
-    hideSummary: boolean;
-    icon?: string, eg. "fi-cloud" or "fas fa-tree";
-    settings: {"setting1":"SettingValue", ... };
-    elements: [ {"id": "elementID1", <see below> }, ... ];
-    steps?: [{"en":"EnglishStep1Name", ... }, {"en":"EnglishStep2Name", ... }, ... ];
-    breadcrumbs?: [ {"id": "breadcrumbID1", <see below> } ];
-    confirmationHeader?: {"en":"EnglishConfHeader", ... };
-    confirmationText?: {"en":"EnglishConfText", ... };
-    confirmationButtonLink?: {"en":"EnglishConfBLink", ... };
-    confirmationButtonText?: {"en":"EnglishConfBText", ... }
-    maximize?: boolean;
-}`
+There are som caveats in this, especially if you change elements who act as inputs to other generators, etc. But in general the properties supported in the form data structure are (note that the element data structure is different than the above case):  
+`{  
+    id: string;  
+    name: {"en":"EnglishName", "sv: "SwedishName", ... };  
+    description: {"en":"EnglishDesc", ... };  
+    price: {"en":"Englishprice", ... };  
+    imageURL: string;  
+    requestable: boolean;  
+    hideSummary: boolean;  
+    icon?: string, eg. "fi-cloud" or "fas fa-tree";  
+    settings: {"setting1":"SettingValue", ... };  
+    elements: [ {"id": "elementID1", <see below> }, ... ];  
+    steps?: [{"en":"EnglishStep1Name", ... }, {"en":"EnglishStep2Name", ... }, ... ];  
+    breadcrumbs?: [ {"id": "breadcrumbID1", <see below> } ];  
+    confirmationHeader?: {"en":"EnglishConfHeader", ... };  
+    confirmationText?: {"en":"EnglishConfText", ... };  
+    confirmationButtonLink?: {"en":"EnglishConfBLink", ... };  
+    confirmationButtonText?: {"en":"EnglishConfBText", ... };  
+    maximize?: boolean;  
+}`  
 
 ### Element data structure
 
 Elements will be merged/overwritten if their IDs correspond to one that already exists. Because of this, there is no way to remove elements through this generator type, but they can be hidden/disabled.
 
-Elements should have the following structure **Note: ** it differs from the one in the above section:
-{
-    id: string;
-    defaultValue: {"en":"EnglishDefValue", ... };
-    errorMessage: {"en":"EnglishErrorMessage", ... };
-    hidden: boolean;
-    required: boolean;
-    hideInOrderEmail: boolean;
-    options: [{"name":"", "value": ""}, ... ];
-    question:  {"en":"EnglishQuestionLabel", ... };
-    regex:  {"en":"EnglishRegex", ... };
-    type: string;
-    width: string;
-    value: any;
-    step?: number;
-    multiple?: boolean;
-    useUnixTs: boolean;
-    minStartDate: string eg. valid date;
-    maxEndDate: string, eg. valid date;
-    tooltip:  {"en":"EnglishTooltip", ... };
-    disabled: boolean;
-    maximize: boolean;
-    elementOptions: [{"name":"OptionName", "value":"OptionValue"}, ... ];
-    maskInput: boolean;
-}`
+Elements should have the following structure **Note:** it differs from the one in the above section:  
+`{
+    id: string;  
+    defaultValue: {"en":"EnglishDefValue", ... };  
+    errorMessage: {"en":"EnglishErrorMessage", ... }; 
+    hidden: boolean;  
+    required: boolean;  
+    hideInOrderEmail: boolean;  
+    options: [{"name":"", "value": ""}, ... ];  
+    question:  {"en":"EnglishQuestionLabel", ... };  
+    regex:  {"en":"EnglishRegex", ... };  
+    type: string;  
+    width: string;  
+    value: any;  
+    step?: number;  
+    multiple?: boolean;  
+    useUnixTs: boolean;  
+    minStartDate: string eg. valid date;  
+    maxEndDate: string, eg. valid date;  
+    tooltip:  {"en":"EnglishTooltip", ... };  
+    disabled: boolean;  
+    maximize: boolean;  
+    elementOptions: [{"name":"OptionName", "value":"OptionValue"}, ... ];  
+    maskInput: boolean;  
+}`  
 
 ### Breadcrumb data structure
 The array of breadcrumbs replaces the current one (it's not merged like the elements). The breadcrumbs should look like this:
-` {
-    id: string;
-    defaultText: string;
-    defaultLink: string;
-    texts: {"en":"EnglishText", ... };
-    links: {"en":"EnglishLink", ... };
-}`
+` {  
+    id: string;  
+    defaultText: string;  
+    defaultLink: string;  
+    texts: {"en":"EnglishText", ... };  
+    links: {"en":"EnglishLink", ... };  
+}`  
