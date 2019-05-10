@@ -149,7 +149,7 @@ The **output** element (only one is supported) will get its options (only applic
 ## Object (as JSON)
 `{"elementID1": {"hidden": true, "size": 6, "value":"val1", ... }, {"elementID2": { "options": ["x", "y", ... ], ... }, ... }`  
 The output element(s) represented in the object by their id will have their value, options or other properties set according to data structure. The elements support the following properties:  
-`{
+```{
     label: string;  
     type: string;  
     size: number;  
@@ -167,7 +167,7 @@ The output element(s) represented in the object by their id will have their valu
     tooltip: string;  
     maximize: boolean;  
     maskInput: boolean;  
-}`  
+}```  
 
 ## Form generation
 `{"_formData_": {"name": {"en": "NewEnglishName", ... }, "description": {"en": "NewEnglishDesc", ... }, "elements":[ { ... }, ... ], ... }  
@@ -175,7 +175,7 @@ This is a special case of Object generation above, which is able to set properti
 
 ### Form data structure
 There are som caveats in this, especially if you change elements who act as inputs to other generators, etc. But in general the properties supported in the form data structure are (note that the element data structure is different than the above case):  
-`{  
+```{  
     id: string;  
     name: {"en":"EnglishName", "sv: "SwedishName", ... };  
     description: {"en":"EnglishDesc", ... };  
@@ -193,14 +193,14 @@ There are som caveats in this, especially if you change elements who act as inpu
     confirmationButtonLink?: {"en":"EnglishConfBLink", ... };  
     confirmationButtonText?: {"en":"EnglishConfBText", ... };  
     maximize?: boolean;  
-}`  
+}```  
 
 ### Element data structure
 
 Elements will be merged/overwritten if their IDs correspond to one that already exists. Because of this, there is no way to remove elements through this generator type, but they can be hidden/disabled.
 
 Elements should have the following structure **Note:** it differs from the one in the above section:  
-`{
+```{
     id: string;  
     defaultValue: {"en":"EnglishDefValue", ... };  
     errorMessage: {"en":"EnglishErrorMessage", ... }; 
@@ -223,14 +223,14 @@ Elements should have the following structure **Note:** it differs from the one i
     maximize: boolean;  
     elementOptions: [{"name":"OptionName", "value":"OptionValue"}, ... ];  
     maskInput: boolean;  
-}`  
+}``` 
 
 ### Breadcrumb data structure
 The array of breadcrumbs replaces the current one (it's not merged like the elements). The breadcrumbs should look like this:
-` {  
+```{  
     id: string;  
     defaultText: string;  
     defaultLink: string;  
     texts: {"en":"EnglishText", ... };  
     links: {"en":"EnglishLink", ... };  
-}`  
+}```
