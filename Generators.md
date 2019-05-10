@@ -4,7 +4,7 @@
 * [Visibility](#Visibility)
 * [HTTP](#HTTP)
 * [Hook](#Hook)
-* [Specific Generator output](#Specific)
+* [Specific Generator output](#specific-generator-output)
 
 
 # Pattern
@@ -12,7 +12,7 @@ The pattern generator is used to generate text values. It can take input from di
 
 | Field | Value | Information |
 | --- | --- | --- |
-| Generator ID | Automatic | _A unique id for the generator, used internaly to keep track of dependencies between generators._ |
+| Generator ID | Automatic | _A unique id for the generator, used internally to keep track of dependencies between generators._ |
 | Generator type | Pattern | _Specifies what kind of generator it is, diffrent types performs diffrent tasks._ |
 | Settings |   | _Contains specific settings for the selected generator._See the Settings section. |
 | Triggers |   | _Determines which elements that should be used as triggers for the generator._See the Triggers section. |
@@ -110,7 +110,7 @@ A Hook generator is used to send or retrieve data with a call to a Zephyr intern
 
 | Field | Value | Information |
 | --- | --- | --- |
-| Generator ID | Automatic | _A unique id for the generator, used internaly to keep track of dependencies between generators._ |
+| Generator ID | Automatic | _A unique id for the generator, used internally to keep track of dependencies between generators._ |
 | Generator type | Hook | _Specifies what kind of generator it is, different types performs different tasks._ |
 | Settings |   | _Contains specific settings for the selected generator._See the Settings section. |
 | Inputs |   | _Define the inputs for the hook_See the Inputs section. |
