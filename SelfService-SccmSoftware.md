@@ -30,7 +30,7 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 * Select Software
 * Select SCCM tab
 * Select software to be installed
-* Choose primary device for **Collections **or** Deployment target** for Active Directory groups to be used during installation
+* Choose primary device for **Collections** or **Deployment target** for Active Directory groups to be used during installation
 * Submit the form
 
 # Adding metadata to SCCM software
