@@ -11,8 +11,8 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 * Tenant variables configured
   * SelfService_Software_SiteCode (Collections)
   * SelfService_Software_SCCMServer (Collections)
-  * SelfService_Software_SCCMOu (Active Directory Groups)
-  * SelfService_Software_SCCMApplicationPrefix (Active Directory Groups)
+  * SelfService_Software_SCCMOu (Active Directory security groups)
+  * SelfService_Software_SCCMApplicationPrefix (Active Directory security groups)
   * Endpoint
   * AccessKey
 * Activate software to be requestable
@@ -30,7 +30,7 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 * Select Software
 * Select SCCM tab
 * Select software to be installed
-* Choose primary device for **Collections** or **Deployment target** for Active Directory groups to be used during installation
+* Choose primary device for **Collections** or **Deployment target** for Active Directory security Groups to be used during installation
 * Submit the form
 
 # Adding metadata to SCCM software
@@ -50,4 +50,4 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 * UninstallCollectionId (hidden by default as it's not supported in standard stateflows)
 * Description
 * Logo
-* Deployment Type (only for Active Directory Groups)
+* Deployment Type (only for Active Directory security groups)
