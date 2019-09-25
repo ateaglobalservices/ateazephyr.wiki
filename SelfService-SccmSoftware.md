@@ -9,8 +9,10 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 * SelfService module activated on tenant
 * ScriptEngine installed
 * Tenant variables configured
-  * SelfService_Software_SiteCode
-  * SelfService_Software_SCCMServer
+  * SelfService_Software_SiteCode (SCCM Collections)
+  * SelfService_Software_SCCMServer (SCCM Collections)
+  * SelfService_Software_SCCMOu (SCCM Active Directory Groups)
+  * SelfService_Software_SCCMApplicationPrefix (SCCM Active Directory Groups)
   * Endpoint
   * AccessKey
 * Activate software to be requestable
@@ -18,6 +20,7 @@ ServiceBus Relay will be used to run powershell scripts in the customers environ
 # Activate software to be requestable
 * Navigate to SelfService
 * Select Software metadata (Admin role required)
+* Filter on Collection or Active Directory group
 * Select software to activate
 * Enable the active switch
 * Submit the form
