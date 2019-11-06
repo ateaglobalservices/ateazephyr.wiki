@@ -3,4 +3,4 @@
 * [Multiselect element](https://github.com/ateaglobalservices/ateazephyr/wiki/Multiselect-form-element)
 * Self service
   * [SCCM Software](/ateaglobalservices/ateazephyr/wiki/SelfService-SccmSoftware)
-*[Razor Mail Template](https://github.com/ateaglobalservices/ateazephyr/wiki/Razor-Mail-Template)
+* [Razor Mail Template](https://github.com/ateaglobalservices/ateazephyr/wiki/Razor-Mail-Template)
