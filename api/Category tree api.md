@@ -1,6 +1,6 @@
 Description of category tree and what is is suppose to be used for..
 
-> Category trees uses the [standard and custom data](/Standard-and-custom-data) concept.
+> Category trees uses the [standard and custom data](/ateaglobalservices/ateazephyr/wiki/Standard-and-custom-data) concept.
 
 * [List category trees](#list-category-trees)
 * [Load specific category tree](#load-specific-category-tree)
