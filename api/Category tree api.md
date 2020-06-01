@@ -1,5 +1,10 @@
 Description of category tree and what is is suppose to be used for..
 
+* [List category trees](#list-category-trees)
+* [Load specific category tree](#load-specific-category-tree)
+* [Update category tree](#update-category-tree)
+* [Create new category tree](#create-new-category-tree)
+* [Delete category tree](#delete-category-tree)
 
 # List category trees
 Loads available category trees
