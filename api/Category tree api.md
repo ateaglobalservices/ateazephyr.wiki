@@ -1,14 +1,21 @@
 Description of category tree and what is is suppose to be used for..
 
+> Category trees uses the [standard and custom data](/Standard-and-custom-data) concept.
+
 * [List category trees](#list-category-trees)
 * [Load specific category tree](#load-specific-category-tree)
 * [Update category tree](#update-category-tree)
 * [Create new category tree](#create-new-category-tree)
 * [Delete category tree](#delete-category-tree)
 
-# List category trees
-Loads available category trees
 
+
+
+
+# List category trees
+Loads available category trees, will include both standard and custom category trees if not specified otherwise.
+
+> If a custom category tree has the same name as a standard category tree, then the custom  will override the standard.
 
 **Required permissions**
 ```
@@ -23,8 +30,6 @@ GET /api/categorytree
 
 
 **Optional query parameters**  
-It's possible to customize what should be loaded by specifing additional query parameters to the request.
-
 |Name|Description|
 |-|-|
 |excludeStandard|Excludes data from standard platform and active modules|
@@ -71,8 +76,9 @@ Return list of category tree objects with a status code `200 Ok`.
 
 
 # Load specific category tree
-Loads category tree with specified id.
+Loads category tree with specified id, will use both standard and custom category trees if not specified otherwise.
 
+> If a custom category tree has the same name as a standard category tree, then the custom  will override the standard.
 
 **Required permissions**
 ```
@@ -87,10 +93,10 @@ GET /api/categorytree/{id}
 
 
 **Optional query parameters**  
-It's possible to customize what should be loaded by specifing additional query parameters to the request.
-
 |Name|Description|
 |-|-|
+|excludeStandard|Excludes data from standard platform and active modules|
+|excludeCustom|Excludes custom data stored in database|
 |skipAuthQueries|Skip evaluating auth queries on category trees|
 
 
@@ -127,7 +133,12 @@ If found but auth query failed to evaluate, returns status code `403 Forbidden`.
 
 
 # Update category tree
-Updates category tree with partial/delta changes.
+Updates specified category tree with partial changes.  
+* Loads the category tree
+* Applies the partial changes
+* Saves as custom category tree
+
+> It's not possible to change a standard category tree, but it's possible to save a standard as a custom and therefore overriding the standard category tree.
 
 
 **Required permissions**
@@ -176,7 +187,7 @@ PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
 
 
 # Create new category tree
-Creates a new category tree.
+Creates a new custom category tree.
 
 
 **Required permissions**
@@ -204,6 +215,9 @@ Body should be a json object.
 |Property|Description|
 |-|-|
 |name|Changes the default name uses when no name translation is available|
+|nameTranslation|[optional] ...|
+|description|...|
+|descriptionTranslation|[optional] ...|
 |...|...|
 
 
@@ -224,7 +238,7 @@ POST https://ateazephyr.com/api/categorytree
 
 
 # Delete category tree
-Deletes a category tree from database.
+Deletes a custom category tree.
 
 
 **Required permissions**
