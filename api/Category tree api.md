@@ -179,6 +179,10 @@ Only include the properties that you want to change, should be a json object.
 |descriptionTranslations|Changes the available translations|
 |authQuery|Changes auth query used to evaluate if user should have access to resource|
 |displayMode|Changes display mode used when presenting category tree|
+|addedCategories|Add new child categories|
+|removedCategories|Removes the child categories with matching id:s|
+|changedCategories|Changes the child categories with matching id:s|
+|reorderCategories|Changes the order of the child categories|
 
 
 **Response**  
@@ -189,21 +193,80 @@ If no changes are sent in request body, returns `no-changes` with status code `4
 
 **Examples**
 
-```
-PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
-{
-    "name": "New name!",
-    "nameTranslations": {
-        "sv": "Nytt namn!"
-    },
-    "description": "New description!",
-    "descriptionTranslations": {
-        "sv": "Ny beskrivning!"
-    },
-    "authQuery": "User.Roles.Contains(\"Santa\")",
-    "displayMode": "..."
-}
-```
+1. Change name, description, swedish translations, authQuery and displayMode
+   ```
+   PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
+   {
+       "name": "New name!",
+       "nameTranslations": {
+           "sv": "Nytt namn!"
+       },
+       "description": "New description!",
+       "descriptionTranslations": {
+           "sv": "Ny beskrivning!"
+       },
+       "authQuery": "User.Roles.Contains(\"Santa\")",
+       "displayMode": "..."
+   }
+   ```
+
+2. Add and remove child categories
+   ```
+   PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
+   {
+       "addedCategories": [
+           {
+                "name": "...",
+                "nameTranslations": {
+                    "sv": "...",
+                    "no": "...",
+                    "fi": "..."
+                },
+                "description": "...",
+                "descriptionTranslations": {
+                    "sv": "...",
+                    "no": "...",
+                    "fi": "..."
+                },
+                "authQuery": "...",
+                "displayMode": "...",
+                "categories": [
+                    category-tree-object,
+                    category-tree-object,
+                    category-tree-object
+                ]
+            }
+       ],
+       "removedCategories": [
+           "category-id"
+       ]
+   }
+   ```
+
+3. Change existing child category with new name, supported properties are the same as request body as well as id-property
+   ```
+   PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
+   {
+       "changedCategories": [
+           {
+               "id": "",
+               "name": "Wooo new name!"
+           }
+       ]
+   }
+   ```
+
+4. Change order of child categories, ex: category tree child order 1,2,3 will become 3,1,2
+   ```
+   PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
+   {
+       "reorderCategories": [
+           "3",
+           "1",
+           "2"
+       ]
+   }
+   ```
 
 
 
@@ -241,12 +304,15 @@ Body should be a json object.
 |description|Default description used when no translation is available|optional|
 |descriptionTranslations|Available translations, ex: {"locale":"value"}|optional|
 |authQuery|Auth query used to evaluate if user should have access to resource|optional|
-|displayMode|Display mode used when presenting category tree, ex: ...|optional|
+|displayMode|Display mode used when presenting category tree, ex: ...||
+|categories|Category tree children||
 
 
 **Response**  
 If successful, returns `created resource id` with status code `200 Ok`.  
 If missing name, returns `missing-name` with status code `400 BadRequest`.  
+If missing displayMode, returns `missing-displayMode` with status code `400 BadRequest`.  
+If missing categories, returns `missing-categories` with status code `400 BadRequest`.  
 
 
 **Examples**
@@ -267,7 +333,12 @@ POST https://ateazephyr.com/api/categorytree
         "fi": "..."
     },
     "authQuery": "...",
-    "displayMode": "..."
+    "displayMode": "...",
+    "categories": [
+        category-tree-object,
+        category-tree-object,
+        category-tree-object
+    ]
 }
 ```
 
