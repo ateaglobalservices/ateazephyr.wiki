@@ -268,6 +268,23 @@ If no changes are sent in request body, returns `no-changes` with status code `4
    }
    ```
 
+5. Change order of sub child categories
+   ```
+   PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
+   {
+       "changedCategories": [
+           {
+               "id": "",
+               "reorderCategories": [
+                    "3",
+                    "1",
+                    "2"
+                ]
+           }
+       ]
+   }
+   ```
+
 
 
 
