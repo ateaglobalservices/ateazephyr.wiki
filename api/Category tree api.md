@@ -1,4 +1,8 @@
-Description of category tree and what is is suppose to be used for..
+Category trees main purpose is to represent a shared tree structure that can be used as filters for other resources, one example of this could be `Order hardware` where the category tree is used to filter available hardware into different categories. 
+
+It's important that the category tree is shared and simply referenced within the resource so that multiple resources can use the same category tree, such as an administration view and the end user view.
+
+> Category trees uses the [standard and custom data](/ateaglobalservices/ateazephyr/wiki/Standard-and-custom-data) concept.
 
 * [List category trees](#list-category-trees)
 * [Load specific category tree](#load-specific-category-tree)
@@ -6,7 +10,6 @@ Description of category tree and what is is suppose to be used for..
 * [Create new category tree](#create-new-category-tree)
 * [Delete category tree](#delete-category-tree)
 
-> Category trees uses the [standard and custom data](/ateaglobalservices/ateazephyr/wiki/Standard-and-custom-data) concept.
 
 
 
