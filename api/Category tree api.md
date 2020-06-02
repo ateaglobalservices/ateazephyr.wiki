@@ -185,7 +185,7 @@ Only include the properties that you want to change, should be a json object.
 |addedCategories|Add new child categories|
 |removedCategories|Removes the child categories with matching id:s|
 |changedCategories|Changes the child categories with matching id:s|
-|reorderCategories|Changes the order of the child categories|
+|reorderCategories|Changes the order of the child categories by specifing a list of category id:s that represent the new order|
 
 
 **Response**  
@@ -259,14 +259,14 @@ If no changes are sent in request body, returns `no-changes` with status code `4
    }
    ```
 
-4. Change order of child categories, ex: category tree child order 1,2,3 will become 3,1,2
+4. Change order of child categories, ex: category tree child order category-id-1,category-id-2,category-id-3 will become category-id-3,category-id-1,category-id-2
    ```
    PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
    {
        "reorderCategories": [
-           "3",
-           "1",
-           "2"
+           "category-id-3",
+           "category-id-1",
+           "category-id-2"
        ]
    }
    ```
@@ -277,11 +277,11 @@ If no changes are sent in request body, returns `no-changes` with status code `4
    {
        "changedCategories": [
            {
-               "id": "",
+               "id": "category-id-1",
                "reorderCategories": [
-                    "3",
-                    "1",
-                    "2"
+                    "sub-category-id-2",
+                    "sub-category-id-3",
+                    "sub-category-id-1"
                 ]
            }
        ]
