@@ -1,21 +1,18 @@
 Description of category tree and what is is suppose to be used for..
 
-> Category trees uses the [standard and custom data](/ateaglobalservices/ateazephyr/wiki/Standard-and-custom-data) concept.
-
 * [List category trees](#list-category-trees)
 * [Load specific category tree](#load-specific-category-tree)
 * [Update category tree](#update-category-tree)
 * [Create new category tree](#create-new-category-tree)
 * [Delete category tree](#delete-category-tree)
 
-
+> Category trees uses the [standard and custom data](/ateaglobalservices/ateazephyr/wiki/Standard-and-custom-data) concept.
 
 
 
 # List category trees
 Loads available category trees, will include both standard and custom category trees if not specified otherwise.
 
-> If a custom category tree has the same name as a standard category tree, then the custom  will override the standard.
 
 **Required permissions**
 ```
@@ -49,7 +46,14 @@ Return list of category tree objects with a status code `200 Ok`.
 ```
 [
     {
-        "": ""
+        "id": "",
+        "name": "",
+        "nameTranslations": {},
+        "description": "",
+        "descriptionTranslations": {},
+        "authQuery": "",
+        "displayMode": "",
+        "categories": category-tree-object[]
     }
 ]
 ```
@@ -78,7 +82,6 @@ Return list of category tree objects with a status code `200 Ok`.
 # Load specific category tree
 Loads category tree with specified id, will use both standard and custom category trees if not specified otherwise.
 
-> If a custom category tree has the same name as a standard category tree, then the custom  will override the standard.
 
 **Required permissions**
 ```
@@ -112,7 +115,14 @@ If no category tree is found, returns status code `404 NotFound`.
 If found but auth query failed to evaluate, returns status code `403 Forbidden`.  
 ```
 {
-    "": ""
+    "id": "",
+    "name": "",
+    "nameTranslations": {},
+    "description": "",
+    "descriptionTranslations": {},
+    "authQuery": "",
+    "displayMode": "",
+    "categories": category-tree-object[]
 }
 ```
 
@@ -137,8 +147,6 @@ Updates specified category tree with partial changes.
 * Loads the category tree
 * Applies the partial changes
 * Saves as custom category tree
-
-> It's not possible to change a standard category tree, but it's possible to save a standard as a custom and therefore overriding the standard category tree.
 
 
 **Required permissions**
@@ -165,13 +173,18 @@ Only include the properties that you want to change, should be a json object.
 
 |Property|Description|
 |-|-|
-|name|Changes the default name uses when no name translation is available|
-|...|...|
+|name|Changes the default name used when no translation is available|
+|nameTranslations|Changes the available translations|
+|description|Changes the default description used when no translation is available|
+|descriptionTranslations|Changes the available translations|
+|authQuery|Changes auth query used to evaluate if user should have access to resource|
+|displayMode|Changes display mode used when presenting category tree|
 
 
 **Response**  
 If successful, returns status code `200 Ok`.  
 If no category tree is found, returns status code `404 NotFound`.  
+If no changes are sent in request body, returns `no-changes` with status code `400 BadRequest`.  
 
 
 **Examples**
@@ -179,7 +192,16 @@ If no category tree is found, returns status code `404 NotFound`.
 ```
 PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
 {
-    "name": "New name!"
+    "name": "New name!",
+    "nameTranslations": {
+        "sv": "Nytt namn!"
+    },
+    "description": "New description!",
+    "descriptionTranslations": {
+        "sv": "Ny beskrivning!"
+    },
+    "authQuery": "User.Roles.Contains(\"Santa\")",
+    "displayMode": "..."
 }
 ```
 
@@ -212,17 +234,19 @@ POST /api/categorytree
 **Request body**  
 Body should be a json object.
 
-|Property|Description|
-|-|-|
-|name|Changes the default name uses when no name translation is available|
-|nameTranslation|[optional] ...|
-|description|...|
-|descriptionTranslation|[optional] ...|
-|...|...|
+|Property|Description||
+|-|-|-|
+|name|Default name used when no translation is available||
+|nameTranslations|Available translations, ex: {"locale":"value"}|optional|
+|description|Default description used when no translation is available|optional|
+|descriptionTranslations|Available translations, ex: {"locale":"value"}|optional|
+|authQuery|Auth query used to evaluate if user should have access to resource|optional|
+|displayMode|Display mode used when presenting category tree, ex: ...|optional|
 
 
 **Response**  
-If successful, returns status code `200 Ok`.  
+If successful, returns `created resource id` with status code `200 Ok`.  
+If missing name, returns `missing-name` with status code `400 BadRequest`.  
 
 
 **Examples**
@@ -230,7 +254,20 @@ If successful, returns status code `200 Ok`.
 ```
 POST https://ateazephyr.com/api/categorytree
 {
-    "name": "New category"
+    "name": "...",
+    "nameTranslations": {
+        "sv": "...",
+        "no": "...",
+        "fi": "..."
+    },
+    "description": "...",
+    "descriptionTranslations": {
+        "sv": "...",
+        "no": "...",
+        "fi": "..."
+    },
+    "authQuery": "...",
+    "displayMode": "..."
 }
 ```
 
