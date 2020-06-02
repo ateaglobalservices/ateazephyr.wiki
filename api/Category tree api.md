@@ -252,7 +252,7 @@ If no changes are sent in request body, returns `no-changes` with status code `4
    {
        "changedCategories": [
            {
-               "id": "",
+               "id": "category-id",
                "name": "Wooo new name!"
            }
        ]
@@ -277,7 +277,7 @@ If no changes are sent in request body, returns `no-changes` with status code `4
    {
        "changedCategories": [
            {
-               "id": "category-id-1",
+               "id": "category-id",
                "reorderCategories": [
                     "sub-category-id-2",
                     "sub-category-id-3",
