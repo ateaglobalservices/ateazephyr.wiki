@@ -26,7 +26,7 @@ GET /api/categorytree
 **Permissions**
 |Scope|Description|
 |-|-|
-|None|Will evaluate auth queries on all category trees|
+|None|Allows loading all category trees, all auth queries will be evaluated|
 |Platform.CategoryTree|Allows skipping evaluating auth queries via query parameter|
 
 
@@ -99,7 +99,7 @@ GET /api/categorytree/{id}
 **Permissions**
 |Scope|Description|
 |-|-|
-|None|Will evaluate auth queries on all category trees|
+|None|Allows loading category tree, auth query will be evaluated|
 |Platform.CategoryTree|Allows skipping evaluating auth query via query parameter|
 
 
@@ -160,15 +160,15 @@ Updates specified category tree with partial changes.
 * Saves as custom category tree
 
 
-**Required permissions**
-```
-Platform.CategoryTree
-```
-
-
 **Http request**
 ```
 PUT /api/categorytree/{id}
+```
+
+
+**Required permissions**
+```
+Platform.CategoryTree
 ```
 
 
@@ -300,15 +300,15 @@ If no changes are sent in request body, returns `no-changes` with status code `4
 Creates a new custom category tree.
 
 
-**Required permissions**
-```
-Platform.CategoryTree
-```
-
-
 **Http request**
 ```
 POST /api/categorytree
+```
+
+
+**Required permissions**
+```
+Platform.CategoryTree
 ```
 
 
@@ -371,15 +371,15 @@ POST https://ateazephyr.com/api/categorytree
 Deletes a custom category tree.
 
 
-**Required permissions**
-```
-Platform.CategoryTree
-```
-
-
 **Http request**
 ```
 DELETE /api/categorytree/{id}
+```
+
+
+**Required permissions**
+```
+Platform.CategoryTree
 ```
 
 
