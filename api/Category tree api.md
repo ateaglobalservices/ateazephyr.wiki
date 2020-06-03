@@ -55,7 +55,6 @@ Return list of category tree objects with a status code `200 Ok`.
         "description": "",
         "descriptionTranslations": {},
         "authQuery": "",
-        "displayMode": "",
         "categories": category-tree-object[]
     }
 ]
@@ -124,7 +123,6 @@ If found but auth query failed to evaluate, returns status code `403 Forbidden`.
     "description": "",
     "descriptionTranslations": {},
     "authQuery": "",
-    "displayMode": "",
     "categories": category-tree-object[]
 }
 ```
@@ -181,7 +179,6 @@ Only include the properties that you want to change, should be a json object.
 |description|Changes the default description used when no translation is available|
 |descriptionTranslations|Changes the available translations|
 |authQuery|Changes auth query used to evaluate if user should have access to resource|
-|displayMode|Changes display mode used when presenting category tree|
 |addedCategories|Add new child categories|
 |removedCategories|Removes the child categories with matching id:s|
 |changedCategories|Changes the child categories with matching id:s|
@@ -196,7 +193,7 @@ If no changes are sent in request body, returns `no-changes` with status code `4
 
 **Examples**
 
-1. Change name, description, swedish translations, authQuery and displayMode
+1. Change name, description, swedish translations and authQuery
    ```
    PUT https://ateazephyr.com/api/categorytree/00000000-0000-0000-0000-000000000000
    {
@@ -208,8 +205,7 @@ If no changes are sent in request body, returns `no-changes` with status code `4
        "descriptionTranslations": {
            "sv": "Ny beskrivning!"
        },
-       "authQuery": "User.Roles.Contains(\"Santa\")",
-       "displayMode": "..."
+       "authQuery": "User.Roles.Contains(\"Santa\")"
    }
    ```
 
@@ -232,7 +228,6 @@ If no changes are sent in request body, returns `no-changes` with status code `4
                     "fi": "..."
                 },
                 "authQuery": "...",
-                "displayMode": "...",
                 "categories": [
                     category-tree-object,
                     category-tree-object,
@@ -324,14 +319,12 @@ Body should be a json object.
 |description|Default description used when no translation is available|optional|
 |descriptionTranslations|Available translations, ex: {"locale":"value"}|optional|
 |authQuery|Auth query used to evaluate if user should have access to resource|optional|
-|displayMode|Display mode used when presenting category tree, ex: ...||
 |categories|Category tree children||
 
 
 **Response**  
 If successful, returns `created resource id` with status code `200 Ok`.  
 If missing name, returns `missing-name` with status code `400 BadRequest`.  
-If missing displayMode, returns `missing-displayMode` with status code `400 BadRequest`.  
 If missing categories, returns `missing-categories` with status code `400 BadRequest`.  
 
 
@@ -353,7 +346,6 @@ POST https://ateazephyr.com/api/categorytree
         "fi": "..."
     },
     "authQuery": "...",
-    "displayMode": "...",
     "categories": [
         category-tree-object,
         category-tree-object,
