@@ -36,7 +36,7 @@ GET /api/categorytree
 |excludeStandard|Excludes data from standard platform and active modules|
 |excludeCustom|Excludes custom data stored in database|
 |skipAuthQueries|Skip evaluating auth queries on category trees if scope `Platform.CategoryTree` is present|
-|name|Only includes category trees whos name matches the value, wildcard patterns: start*, \*contains\* or *end|
+|search|Only includes category trees where name contains the value|
 |skip|Number of items to be skipped|
 |take|Number of items to be included|
 
@@ -70,9 +70,9 @@ If skipAuthQueries is set but required scope is missing, returns `missing-scope`
 
 **Examples**
 
-1. Load all available category trees that begins with ABC
+1. Load all available category trees where the name contains with ABC
    ```
-   GET https://ateazephyr.com/api/categorytree?name=ABC*
+   GET https://ateazephyr.com/api/categorytree?search=ABC
    ```
 
 2. Only load custom category trees stored in database
