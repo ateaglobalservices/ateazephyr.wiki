@@ -37,6 +37,8 @@ GET /api/categorytree
 |excludeCustom|Excludes custom data stored in database|
 |skipAuthQueries|Skip evaluating auth queries on category trees if scope `Platform.CategoryTree` is present|
 |name|Only includes category trees whos name matches the value, wildcard patterns: start*, \*contains\* or *end|
+|skip|Number of items to be skipped|
+|take|Number of items to be included|
 
 
 **Request headers**
