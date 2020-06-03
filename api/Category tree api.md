@@ -17,16 +17,17 @@ It's important that the category tree is shared and simply referenced within the
 Loads available category trees, will include both standard and custom category trees if not specified otherwise.
 
 
-**Required permissions**
-```
-Platform.CategoryTree
-```
-
-
 **Http request**
 ```
 GET /api/categorytree
 ```
+
+
+**Permissions**
+|Scope|Description|
+|-|-|
+|None|Will evaluate auth queries on all category trees|
+|Platform.CategoryTree|Allows skipping evaluating auth queries via query parameter|
 
 
 **Optional query parameters**  
@@ -34,7 +35,7 @@ GET /api/categorytree
 |-|-|
 |excludeStandard|Excludes data from standard platform and active modules|
 |excludeCustom|Excludes custom data stored in database|
-|skipAuthQueries|Skip evaluating auth queries on category trees|
+|skipAuthQueries|Skip evaluating auth queries on category trees if scope `Platform.CategoryTree` is present|
 |name|Only includes category trees whos name matches the value, wildcard patterns: start*, \*contains\* or *end|
 
 
@@ -45,7 +46,11 @@ GET /api/categorytree
 
 
 **Response**  
-Return list of category tree objects with a status code `200 Ok`.
+If successful, returns list of category tree objects with a status code `200 Ok`.  
+If skipAuthQueries is set but required scope is missing, returns `missing-scope` with status code `400 BadRequest`.  
+
+
+**Response Body**  
 ```
 [
     {
@@ -85,16 +90,17 @@ Return list of category tree objects with a status code `200 Ok`.
 Loads category tree with specified id, will use both standard and custom category trees if not specified otherwise.
 
 
-**Required permissions**
-```
-Platform.CategoryTree
-```
-
-
 **Http request**
 ```
 GET /api/categorytree/{id}
 ```
+
+
+**Permissions**
+|Scope|Description|
+|-|-|
+|None|Will evaluate auth queries on all category trees|
+|Platform.CategoryTree|Allows skipping evaluating auth query via query parameter|
 
 
 **Optional query parameters**  
@@ -102,7 +108,7 @@ GET /api/categorytree/{id}
 |-|-|
 |excludeStandard|Excludes data from standard platform and active modules|
 |excludeCustom|Excludes custom data stored in database|
-|skipAuthQueries|Skip evaluating auth queries on category trees|
+|skipAuthQuery|Skip evaluating auth query on category tree|
 
 
 **Request headers**
@@ -115,6 +121,10 @@ GET /api/categorytree/{id}
 If successful, returns category tree object with a status code `200 Ok`.  
 If no category tree is found, returns status code `404 NotFound`.  
 If found but auth query failed to evaluate, returns status code `403 Forbidden`.  
+If skipAuthQuery is set but required scope is missing, returns `missing-scope` with status code `400 BadRequest`.  
+
+
+**Response body**  
 ```
 {
     "id": "",
