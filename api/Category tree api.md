@@ -335,7 +335,7 @@ Body should be a json object.
 
 
 **Response**  
-If successful, returns `created resource id` with status code `200 Ok`.  
+If successful, returns status code `200 Ok`.  
 If missing name, returns `missing-name` with status code `400 BadRequest`.  
 If missing categories, returns `missing-categories` with status code `400 BadRequest`.  
 
