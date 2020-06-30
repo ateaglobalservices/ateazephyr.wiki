@@ -2,7 +2,8 @@ Category tree administration is part of the administration views and can be foun
 
 The api specification can be found here https://github.com/ateaglobalservices/ateazephyr/wiki/Category-tree-api
 
-![Admin menu](/assets/categorytree-adminmenu.jpg) 
+[[/assets/categorytree-adminmenu.JPG|ALT TEXT]]
+![Admin menu](/assets/categorytree-adminmenu.JPG) 
 
 > Note that this menu option is only available if you have the permission: Platform.CategoryTree
 
