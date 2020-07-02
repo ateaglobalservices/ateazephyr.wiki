@@ -13,6 +13,25 @@ It's important that the category tree is shared and simply referenced within the
 
 
 
+# Category tree object
+The category tree is represented as the following model.
+```
+{
+    "id": "",
+    "name": "",
+    "nameTranslations": {},
+    "description": "",
+    "descriptionTranslations": {},
+    "authQuery": "",
+    "categories": category-tree-object[]
+}
+```
+> Note that it contains a recursive list (categories) of its self
+
+
+
+
+
 # List category trees
 Loads available category trees, will include both standard and custom category trees if not specified otherwise.
 
@@ -240,11 +259,7 @@ If no changes are sent in request body, returns `no-changes` with status code `4
                     "fi": "..."
                 },
                 "authQuery": "...",
-                "categories": [
-                    category-tree-object,
-                    category-tree-object,
-                    category-tree-object
-                ]
+                "categories": category-tree-object[]
             }
        ],
        "removedCategories": [
@@ -358,11 +373,7 @@ POST https://ateazephyr.com/api/categorytree
         "fi": "..."
     },
     "authQuery": "...",
-    "categories": [
-        category-tree-object,
-        category-tree-object,
-        category-tree-object
-    ]
+    "categories": category-tree-object[]
 }
 ```
 
