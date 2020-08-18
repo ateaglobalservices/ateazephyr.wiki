@@ -42,7 +42,7 @@ For the script engine to connect to your Azure Relay an access key is needed, ei
 
 
 # Install script engine
-The script engine is installed via a msi package that can be downloaded in your cloud portal (Settings -> Script Engine).
+The script engine is installed via a msi package that can be downloaded in your [cloud portal](https://ateazephyr.com/secure/admin/scriptengine)
 
 When selecting account settings you can either use the Local System account or a specific one, note that specific accounts needs elevated `Log on as a service` permissions to run as a windows service.
 
@@ -64,6 +64,6 @@ Next up is the Azure Relay settings, here we specify the values that we used whe
 
 
 # Configure Zephyr Cloud Portal variables
-Last thing that needs to be done is to ensure that the same values that where used when installing the script engine is used in the cloud portal variables.
+Last thing that needs to be done is to ensure that the same values that where used when installing the script engine is used in the [cloud portal variables](https://ateazephyr.com/secure/admin/settings/variables)
 
 [[/assets/scriptengine-variables.JPG]]
