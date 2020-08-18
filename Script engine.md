@@ -44,10 +44,26 @@ For the script engine to connect to your Azure Relay an access key is needed, ei
 # Install script engine
 The script engine is installed via a msi package that can be downloaded in your cloud portal (Settings -> Script Engine).
 
+When selecting account settings you can either use the Local System account or a specific one, note that specific accounts needs elevated `Log on as a service` permissions to run as a windows service.
+
+[[/assets/scriptengine-install-account.JPG]]
+
+Next up is the Azure Relay settings, here we specify the values that we used when creating the Azure Relay and the Hybrid Connection.
+
+|Setting|Description|
+|-|-|
+|Namespace|Name of the relay|
+|Channel|Name of the hybrid connection|
+|Access key|Primary or secondary key of the RootManageSharedAccessKey shared access policy|
+|Encryption key|Feel free to enter anything you want here, must match value in clould portal variables.|
+
+[[/assets/scriptengine-install-relay.JPG]]
 
 
 > As of writing the msi package has not been code signed and may give of an warning when installing the package.
 
 
 # Configure Zephyr Cloud Portal variables
-Last thing that needs to be done ...
+Last thing that needs to be done is to ensure that the same values that where used when installing the script engine is used in the cloud portal variables.
+
+[[/assets/scriptengine-variables.JPG]]
