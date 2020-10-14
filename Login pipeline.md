@@ -28,6 +28,7 @@ After you have entered your credentials and logged in to your AzureAd account yo
 * jwt token returned from auth0 login provider is decoded
 * email or upn is read from the jwt token
 * an api access token for microsoft graph api is loaded based on settings from login provider
+  * if loading access token fails an error will be logged to telemetry as `azuread-graphtoken`
 * security groups are loaded for the email or upn using the access token
 * tenant access groups are validated using security groups
   * users are rejected if they do not have any of the access groups
