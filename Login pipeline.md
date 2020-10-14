@@ -62,6 +62,13 @@ When syncing user details we will only load the manager for the user, we will no
 It's simply not required anymore to load the entire azure ad hierarchy.  
 When the manager logs in their user details will be synced and their manager will be loaded and created.
 
+> The login requires the following azure application permissions:  
+Login user: Delegated User.Read  
+Read user picture: Application User.Read.All  
+Read user manager: Application User.Read.All  
+Read user security groups: Application Directory.Read.All  
+
+
 # Authentication via Auth0
 After you have entered your credentials and logged in to your Auth0 account you will be redirected back to out api where we continue the login proccess.
 
