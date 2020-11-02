@@ -11,7 +11,7 @@ To login using your email go to https://ateazephyr.com/login and enter your emai
 * if the login is successful the user is redirected back to our api where we continue the login proccess
 
 # Login with subdomain
-To login using a subdomain go to https://your-subdomain.ateazephyr.com/login
+To login using a subdomain go to https://your-subdomain.ateazephyr.com or alternatively https://ateazephyr.com/login?tenant=your-subdomain
 
 * find tenant providers based on the specified subdomain
 * select the first login provider from the tenant providers
